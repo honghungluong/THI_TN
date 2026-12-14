@@ -210,19 +210,21 @@ namespace THITN.Forms
                 if (Program.KetNoi() == 0) return false;
                 Program.mChinhanh = cmbCoSo.SelectedIndex;
 
-                using (SqlCommand cmd = new SqlCommand("EXEC SP_DANGNHAP @login", Program.conn))
+                // SP_DANGNHAP không có tham số: SP tự lấy USER_NAME() / role của chính kết nối này.
+                // Kết quả: TENLOGIN, USERNAME (= MAGV), HOTEN, TENNHOM (TRUONG / COSO / GIANGVIEN)
+                using (SqlCommand cmd = new SqlCommand("dbo.SP_DANGNHAP", Program.conn))
                 {
-                    cmd.Parameters.AddWithValue("@login", login);
+                    cmd.CommandType = CommandType.StoredProcedure;
                     using (SqlDataReader reader = cmd.ExecuteReader())
                     {
-                        if (!reader.Read() || reader.IsDBNull(0))
+                        if (!reader.Read() || reader["HOTEN"] == DBNull.Value || reader["TENNHOM"] == DBNull.Value)
                         {
                             HienLoi("Login không có quyền truy cập dữ liệu!\nXem lại login và password.");
                             return false;
                         }
-                        Program.username = reader.GetString(0);
-                        Program.mHoten = reader.IsDBNull(1) ? "" : reader.GetString(1);
-                        Program.mGroup = reader.IsDBNull(2) ? "" : reader.GetString(2);
+                        Program.username = reader["USERNAME"].ToString().Trim();
+                        Program.mHoten = reader["HOTEN"].ToString().Trim();
+                        Program.mGroup = reader["TENNHOM"].ToString().Trim();
                     }
                 }
             }
