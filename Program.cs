@@ -29,6 +29,28 @@ namespace THITN
         public static String mGroup = "";   // Nhóm quyền: CONGTY / CHINHANH / USER (hoặc COSO / PGV / GIANGVIEN)
         public static int mChinhanh = 0;
         public static BindingSource bds_dspm = new BindingSource(); // Lưu danh sách phân mảnh
+
+        // Đăng nhập Sinh viên: dùng login chung SINHVIEN trên SERVER0 (publisher) để tra cứu,
+        // sau đó kết nối sang server cơ sở của sinh viên bằng chính login này
+        public static String sinhvienServerName = Environment.MachineName;
+        public static String sinhvienLogin = "SINHVIEN";
+        public static String sinhvienPassword = "sinhvien";
+
+        // Thông tin sinh viên đang thi
+        public static String mMaSV = "";
+        public static String mLop = "";
+        public static String mTenCoSo = "";
+        public static DataTable dtCaThi = null; // Các ca thi hôm nay của lớp mà SV chưa thi
+
+        // Ca thi sinh viên đã chọn trong FormThi
+        public static String mMAMH = "";
+        public static String mTENMH = "";
+        public static int mLanThi = 1;
+        public static String mTrinhDo = "";
+        public static int mSoCauThi = 0;
+        public static int mThoiGianThi = 0;
+        public static DateTime mNgayThi = DateTime.Now;
+        public static DataTable dtDeThi = null; // Đề thi lấy từ sp_LayDeThi
         // Hàm mở kết nối
         public static int KetNoi()
         {

@@ -26,6 +26,8 @@
             this.lblCoSo = new System.Windows.Forms.Label();
             this.cmbCoSo = new System.Windows.Forms.ComboBox();
             this.lblLogin = new System.Windows.Forms.Label();
+            this.lblThongTinSV = new System.Windows.Forms.Label();
+            this.lblCanhBaoSV = new System.Windows.Forms.Label();
             this.txtLogin = new System.Windows.Forms.TextBox();
             this.lblPass = new System.Windows.Forms.Label();
             this.txtPass = new System.Windows.Forms.TextBox();
@@ -130,6 +132,27 @@
             this.txtLogin.Name = "txtLogin";
             this.txtLogin.Size = new System.Drawing.Size(290, 25);
             this.txtLogin.TabIndex = 3;
+            this.txtLogin.TextChanged += new System.EventHandler(this.txtLogin_TextChanged);
+            // 
+            // lblThongTinSV
+            // 
+            this.lblThongTinSV.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.lblThongTinSV.ForeColor = System.Drawing.Color.FromArgb(2, 117, 216);
+            this.lblThongTinSV.Location = new System.Drawing.Point(125, 256);
+            this.lblThongTinSV.Name = "lblThongTinSV";
+            this.lblThongTinSV.Size = new System.Drawing.Size(305, 42);
+            this.lblThongTinSV.Text = "Họ tên: ...\r\nMã SV: ...   |   Lớp: ...";
+            this.lblThongTinSV.Visible = false;
+            // 
+            // lblCanhBaoSV
+            // 
+            this.lblCanhBaoSV.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.lblCanhBaoSV.ForeColor = System.Drawing.Color.Red;
+            this.lblCanhBaoSV.Location = new System.Drawing.Point(125, 300);
+            this.lblCanhBaoSV.Name = "lblCanhBaoSV";
+            this.lblCanhBaoSV.Size = new System.Drawing.Size(305, 34);
+            this.lblCanhBaoSV.Text = "! Cảnh báo (vd: không có ca thi)";
+            this.lblCanhBaoSV.Visible = false;
             // 
             // lblPass
             // 
@@ -197,6 +220,8 @@
             this.Controls.Add(this.chkHienMatKhau);
             this.Controls.Add(this.txtPass);
             this.Controls.Add(this.lblPass);
+            this.Controls.Add(this.lblCanhBaoSV);
+            this.Controls.Add(this.lblThongTinSV);
             this.Controls.Add(this.txtLogin);
             this.Controls.Add(this.lblLogin);
             this.Controls.Add(this.cmbCoSo);
@@ -230,6 +255,8 @@
         private System.Windows.Forms.ComboBox cmbCoSo;
         private System.Windows.Forms.Label lblLogin;
         private System.Windows.Forms.TextBox txtLogin;
+        private System.Windows.Forms.Label lblThongTinSV;
+        private System.Windows.Forms.Label lblCanhBaoSV;
         private System.Windows.Forms.Label lblPass;
         private System.Windows.Forms.TextBox txtPass;
         private System.Windows.Forms.CheckBox chkHienMatKhau;

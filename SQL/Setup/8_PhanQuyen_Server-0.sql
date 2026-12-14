@@ -2,9 +2,11 @@
 -- PHÂN QUYỀN SERVER0
 -- Chạy trên  : SERVER0 (server gốc / Publisher)
 -- Chạy sau   : 5_CreateViews_Server-0.sql, 6_CreateSP_SinhVienThi_Server-0.sql
---              (cần có sẵn view v_GetCoSo, v_GetSinhVien và SP sp_SinhVienThi)
+--              (cần có sẵn view v_GetCoSo, v_GetSinhVien và SP sp_SinhVienThi,
+--              sp_TimServerSinhVien)
 -- Nội dung   : tạo Login SINHVIEN, User sv, Role SINHVIEN; cấp quyền EXECUTE
---              sp_SinhVienThi và SELECT v_GetCoSo, v_GetSinhVien cho Role SINHVIEN
+--              sp_SinhVienThi, sp_TimServerSinhVien và SELECT v_GetCoSo,
+--              v_GetSinhVien cho Role SINHVIEN
 -- =============================================================================
 USE [master];
 GO
@@ -46,6 +48,11 @@ GO
 -- 4. CẤP QUYỀN THỰC THI THỦ TỤC CHO ROLE 'SINHVIEN'
 GRANT EXECUTE ON dbo.sp_SinhVienThi TO [SINHVIEN];
 PRINT N'Đã cấp quyền EXECUTE sp_SinhVienThi cho Role SINHVIEN.';
+GO
+
+-- 4.1. Cấp quyền thực thi sp_TimServerSinhVien (tìm server của sinh viên khi đăng nhập)
+GRANT EXECUTE ON dbo.sp_TimServerSinhVien TO [SINHVIEN];
+PRINT N'Đã cấp quyền EXECUTE sp_TimServerSinhVien cho Role SINHVIEN.';
 GO
 
 -- 5. Cấp quyền SELECT trên View dbo.v_GetCoSo cho Role SINHVIEN

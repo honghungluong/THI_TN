@@ -104,6 +104,6 @@ GO
 GRANT SELECT, INSERT, UPDATE ON dbo.BANGDIEM TO [SINHVIEN];
 GO
 
--- 3. Cấp quyền thực thi cho Role SINHVIEN trên các phân mảnh
--- GRANT EXECUTE ON dbo.sp_LayDeThi TO [SINHVIEN];
--- GO
+-- 4.3. Cấp quyền thực thi sp_LayDeThi (lấy đề thi) cho Role SINHVIEN
+GRANT EXECUTE ON dbo.sp_LayDeThi TO [SINHVIEN];
+GO
