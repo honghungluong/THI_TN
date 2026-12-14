@@ -62,3 +62,20 @@
 - Báo cáo mới có danh sách sinh viên theo lớp, cần bổ sung các báo cáo còn lại theo đề.
 
 Nếu bạn gửi đề chính thức của thầy, mình có thể đối chiếu xem repo này còn thiếu chức năng nào, hoặc viết sẵn script phân mảnh, replication và các SP.
+Errored inspect menus and exam logic
+Errored check workspace directory
+Created checklist_thi_trac_nghiem.md
+
+Mình đã so đề của thầy với repo và làm checklist chi tiết, gồm bảng phân mảnh, danh sách stored procedure và các form cần làm: [checklist_thi_trac_nghiem.md](file:///C:/Users/Asus/.gemini/antigravity/brain/a02f8b3f-afe0-4911-8a7f-9012e27cda5b/checklist_thi_trac_nghiem.md)
+
+**Repo còn thiếu hoặc lệch so với đề:**
+- **Không có phân tán thật.** Cả 3 tên server trong code đều trỏ về cùng một máy, và không có server 3 để tra cứu lớp, sinh viên của cả 2 cơ sở.
+- **Thiếu 3 báo cáo đề yêu cầu:** mục 9 (xem lại bài đã thi), mục 10 (bảng điểm có điểm chữ) và mục 11 (danh sách đăng ký thi của 2 cơ sở). Báo cáo danh sách sinh viên theo lớp mà repo có thì đề lại không yêu cầu.
+- **Nhóm quyền lệch đề.** Repo dùng `COSO_1`/`COSO_2`, còn đề chỉ có 4 nhóm `Truong, Coso, Giangvien, Sinhvien`.
+- **Phần khó nhất phải tự viết lại:** SP lấy đề ngẫu nhiên. SP này phải đúng luật tối thiểu 70% câu đúng trình độ, tối đa 30% câu thấp hơn 1 bậc, ưu tiên câu hỏi ở cơ sở của lớp, thiếu thì lấy thêm ở cơ sở kia qua Linked Server. Logic này nằm trong file `.mdf` nên mình chưa kiểm tra được.
+
+**Bạn cần tự chọn 2 điểm sau và giải thích trong báo cáo:**
+1. **Mật khẩu sinh viên.** Đề nói mã SV là login nhưng bảng `SINHVIEN` không có cột mật khẩu. Có 2 cách: thêm cột `PASSWORD` rồi cho sinh viên dùng chung một SQL login, hoặc tạo SQL login riêng cho từng sinh viên.
+2. **Lưu bài làm.** Mục 9 cần in lại từng câu và đáp án đã chọn, nhưng `BANGDIEM` chỉ lưu điểm. Phải thêm bảng phụ, ví dụ `CT_BAITHI`.
+
+Mình đọc được code trong lượt trước, nhưng lượt này thư mục workspace không mở được nữa. Có thể bạn đã đổi tên hoặc chuyển nó đi. Nếu muốn mình viết luôn script SQL (tạo DB, SP, role) hoặc code C#, bạn mở lại đúng thư mục dự án nhé.
