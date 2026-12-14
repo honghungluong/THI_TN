@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
 using System.Linq;
@@ -14,7 +15,8 @@ namespace THITN
         // Quản lý kết nối
         public static SqlConnection conn = new SqlConnection();
         public static String connstr;
-        public static String connstr_publisher = "Data Source=LAPTOP-JU8S73PM;Initial Catalog=TN_CSDLPT;Integrated Security=True"; // hoặc dùng tài khoản sa/tài khoản mặc định để đọc View phân mảnh
+        public static string databaseName = ConfigurationManager.AppSettings["DatabaseName"] ?? throw new InvalidOperationException("Chưa cấu hình 'DatabaseName' trong App.config.");
+        public static String connstr_publisher = "Data Source=" + Environment.MachineName + ";Initial Catalog=" + databaseName + ";Integrated Security=True;TrustServerCertificate=True"; // hoặc dùng tài khoản sa/tài khoản mặc định để đọc View phân mảnh
         // Biến lưu thông tin phiên đăng nhập
         public static String servername = "";
         public static String mlogin = "";
