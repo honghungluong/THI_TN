@@ -1,3 +1,8 @@
+-- =============================================================================
+-- Chạy trên  : SERVER1 và SERVER2 (từng server một, nơi sinh viên thi và có bảng BODE)
+-- Ghi chú    : SP không được replicate nên phải tạo trên từng server
+-- Nội dung   : tạo SP sp_LayDeThi
+-- =============================================================================
 USE [TN_CSDLPT];
 GO
 

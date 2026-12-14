@@ -20,6 +20,26 @@
 
 > ⚠️ Trong repo này `servername1 = servername2 = servername_root` (cùng một máy), tức là khi demo họ không chạy phân tán thật. Bài của bạn nên trỏ tới các instance khác nhau.
 
+### Thứ tự chạy script SQL
+Tên file có dạng `<bước>_<HànhĐộng>_Server-<n[-n...]>.sql`; phần `Server-...` cho biết file chạy trên server nào. Chạy lần lượt theo số bước, các file cùng số bước chạy theo thứ tự trong bảng.
+
+| Bước | File (`SQL/Setup`) | Chạy trên |
+|---|---|---|
+| 0 | `0_CreateDatabase_Server-0-1-2-3.sql` | Server 0, 1, 2, 3 |
+| 1 | `1_Initialize_Structure_and_Data_Server-0.sql` | Server 0 |
+| 2 | `2_ConfigureDistribution_Server-0.sql` | Server 0 |
+| 3 | `3_CreatePublication_CoSo1_Server-0.sql`, `3_CreatePublication_CoSo2_Server-0.sql`, `3_CreatePublication_TraCuu_Server-0.sql` | Server 0 |
+| 3 | `3_CreateSubscription_CoSo1_Server-0.sql`, `3_CreateSubscription_CoSo2_Server-0.sql`, `3_CreateSubscription_TraCuu_Server-0.sql` | Server 0 (push tới Server 1, 2, 3) |
+| 4 | `4_StartSnapshot_Server-0.sql` (chờ đồng bộ xong rồi mới qua bước sau) | Server 0 |
+| 5 | `5_CreateViews_Server-0.sql` | Server 0 |
+| 6 | `6_CreateSP_SinhVienThi_Server-0.sql` | Server 0 |
+| 7 | `7_CreateSP_LayDeThi_Server-1-2.sql` | Server 1, 2 |
+| 8 | `8_PhanQuyen_Server-0.sql`, `8_PhanQuyen_Server-1.sql`, `8_PhanQuyen_Server-2.sql`, `8_PhanQuyen_Server-3.sql` | mỗi file chạy trên đúng server ghi trong tên |
+| 9 | `9_CreateSP_DangNhap_Server-1-2.sql` | Server 1, 2 |
+| 10 | `10_CreateLogin_GiangVien_Server-1-2.sql` (dùng tài khoản `sa`) | Server 1, 2 |
+
+Gỡ bỏ thì chạy các file trong `SQL/Revert` theo thứ tự số bước từ `0_` đến `4_`.
+
 ## 3. Phân quyền và bảo mật
 - [ ] Tạo các role `TRUONG, COSO_1, COSO_2, GIAOVIEN, SINHVIEN` trên mỗi site và cấp quyền theo đề.
 - [ ] SP `sp_dangnhap`: trả về username, tên nhóm và họ tên từ login.
@@ -62,11 +82,6 @@
 - Báo cáo mới có danh sách sinh viên theo lớp, cần bổ sung các báo cáo còn lại theo đề.
 
 Nếu bạn gửi đề chính thức của thầy, mình có thể đối chiếu xem repo này còn thiếu chức năng nào, hoặc viết sẵn script phân mảnh, replication và các SP.
-Errored inspect menus and exam logic
-Errored check workspace directory
-Created checklist_thi_trac_nghiem.md
-
-Mình đã so đề của thầy với repo và làm checklist chi tiết, gồm bảng phân mảnh, danh sách stored procedure và các form cần làm: [checklist_thi_trac_nghiem.md](file:///C:/Users/Asus/.gemini/antigravity/brain/a02f8b3f-afe0-4911-8a7f-9012e27cda5b/checklist_thi_trac_nghiem.md)
 
 **Repo còn thiếu hoặc lệch so với đề:**
 - **Không có phân tán thật.** Cả 3 tên server trong code đều trỏ về cùng một máy, và không có server 3 để tra cứu lớp, sinh viên của cả 2 cơ sở.

@@ -1,7 +1,7 @@
 ﻿-- =============================================================================
 -- TẠO LOGIN BAN ĐẦU CHO GIẢNG VIÊN (dữ liệu mẫu)
 -- Chạy trên  : SERVER1 và SERVER2 (từng server một), bằng tài khoản sysadmin (sa)
--- Chạy sau   : PhanQuyen_Server1.sql / PhanQuyen_Server2.sql (cần có sẵn các Role)
+-- Chạy sau   : 8_PhanQuyen_Server-1.sql / 8_PhanQuyen_Server-2.sql (cần có sẵn các Role)
 --
 -- Cách làm:
 --   Quét bảng GIAOVIEN trên server đang chạy, lấy:
@@ -26,7 +26,7 @@ IF DATABASE_PRINCIPAL_ID(N'TRUONG') IS NULL
    OR DATABASE_PRINCIPAL_ID(N'COSO') IS NULL
    OR DATABASE_PRINCIPAL_ID(N'GIANGVIEN') IS NULL
 BEGIN
-    RAISERROR(N'Chưa có đủ Role TRUONG/COSO/GIANGVIEN. Hãy chạy PhanQuyen_ServerX.sql trước.', 16, 1);
+    RAISERROR(N'Chưa có đủ Role TRUONG/COSO/GIANGVIEN. Hãy chạy 8_PhanQuyen_Server-X.sql trước.', 16, 1);
     RETURN;
 END
 

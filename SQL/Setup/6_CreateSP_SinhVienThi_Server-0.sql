@@ -1,4 +1,8 @@
-﻿USE [TN_CSDLPT];
+﻿-- =============================================================================
+-- Chạy trên  : SERVER0 (server gốc / Publisher)
+-- Nội dung   : tạo SP sp_SinhVienThi
+-- =============================================================================
+USE [TN_CSDLPT];
 GO
 
 -- TẠO STORED PROCEDURE sp_SinhVienThi VỚI THAM SỐ @ngay_thi

@@ -1,7 +1,7 @@
 ﻿-- =============================================================================
 -- XÓA 3 ROLE: TRUONG, COSO, GIANGVIEN
 -- Chạy trên  : SERVER1, SERVER2, SERVER3 (từng server một)
--- Đảo ngược  : PhanQuyen_Server1.sql / PhanQuyen_Server2.sql / PhanQuyen_Server3.sql
+-- Đảo ngược  : 8_PhanQuyen_Server-1.sql / 8_PhanQuyen_Server-2.sql / 8_PhanQuyen_Server-3.sql
 --
 -- Các bước cho mỗi role:
 --   1. Gỡ tất cả thành viên (user giảng viên) ra khỏi role.

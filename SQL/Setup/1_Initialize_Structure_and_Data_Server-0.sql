@@ -1,4 +1,9 @@
-﻿USE [TN_CSDLPT]
+﻿-- =============================================================================
+-- Chạy trên  : SERVER0 (server gốc / Publisher)
+-- Chạy sau   : 0_CreateDatabase_Server-0-1-2-3.sql
+-- Nội dung   : tạo cấu trúc bảng và dữ liệu ban đầu cho TN_CSDLPT
+-- =============================================================================
+USE [TN_CSDLPT]
 GO
 
 /****** Object: Table [dbo].[MONHOC] ******/

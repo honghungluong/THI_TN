@@ -1,0 +1,65 @@
+-- =============================================================================
+-- TIỆN ÍCH: GIỚI HẠN RAM CHO INSTANCE SQL SERVER
+-- Chạy trên  : từng instance một: SERVER0 (mặc định), SERVER1, SERVER2, SERVER3
+--              (đăng nhập bằng tài khoản sysadmin, ví dụ sa)
+-- Mục đích   : máy chỉ có khoảng 7,5 GB RAM mà chạy 4 instance. Khi để
+--              'max server memory' không giới hạn, các instance tranh RAM, làm
+--              Snapshot/Merge Agent bị deadlock hoặc lỗi 701 (thiếu bộ nhớ).
+--              Giới hạn mỗi instance 1024 MB thì 4 instance dùng tối đa ~4 GB.
+-- Ghi chú    : - Có hiệu lực ngay, không cần khởi động lại instance.
+--              - Giá trị được lưu vào cấu hình server nên vẫn giữ sau khi khởi
+--                động lại instance hoặc máy.
+--              - Muốn bỏ giới hạn: đặt lại 2147483647 (giá trị mặc định).
+--              - Kiểm tra giá trị đang dùng:
+--                SELECT value_in_use FROM sys.configurations
+--                WHERE name = 'max server memory (MB)';
+-- Nội dung   : 1. Bật 'show advanced options'
+--              2. Đặt 'max server memory (MB)' = 1024
+-- =============================================================================
+
+-- 1. Bật 'show advanced options' để sp_configure cho phép đổi các tùy chọn nâng cao
+--    (trong đó có 'max server memory'). RECONFIGURE áp dụng thay đổi ngay.
+EXEC sp_configure 'show advanced options', 1; RECONFIGURE;
+
+-- 2. Giới hạn bộ nhớ tối đa instance được dùng là 1024 MB (1 GB).
+--    Không nên đặt quá thấp (dưới ~512 MB) vì instance có thể chạy chậm hoặc
+--    không nhận kết nối mới.
+EXEC sp_configure 'max server memory (MB)', 1024; RECONFIGURE;
+
+-- =============================================================================
+-- HƯỚNG DẪN: XÓA JOB REPLICATION KHÔNG THUỘC TN_CSDLPT TRÊN GIAO DIỆN SSMS
+-- Chạy trên  : SERVER0 (server gốc / Distributor), làm thao tác bằng tay, không
+--              phải câu lệnh SQL
+-- Lý do      : dự án chỉ dùng database TN_CSDLPT. Job replication của database
+--              khác (còn sót lại từ các lần cài đặt trước) không liên quan đến dự
+--              án, chỉ làm rối danh sách job và tốn tài nguyên nếu còn chạy.
+--
+-- Các bước:
+--   1. Mở SSMS, kết nối tới SERVER0 (instance mặc định) bằng tài khoản sa.
+--   2. Trong Object Explorer, mở SQL Server Agent -> Jobs.
+--   3. Nhận biết job cần xóa: tên job replication có dạng
+--      <TênMáy>-<TênDatabase>-<Publication>-..., category là REPL-Snapshot hoặc
+--      REPL-Merge (xem ở Properties -> General -> Category). Job cần xóa là job
+--      có <TênDatabase> KHÁC TN_CSDLPT.
+--      Nên mở SQL Server Agent -> Job Activity Monitor trước để chắc job đó
+--      không đang chạy (cột Status = Idle).
+--   4. Chọn các job đó (giữ phím Ctrl để chọn nhiều job cùng lúc).
+--   5. Chuột phải -> Delete -> bấm OK trong cửa sổ Delete Object.
+--   6. Chuột phải vào Jobs -> Refresh để kiểm tra các job đó đã mất.
+--
+-- CẢNH BÁO:
+--   - KHÔNG xóa các job tên bắt đầu bằng 'ADMIN-HH-TN_CSDLPT-'. Đó là Snapshot
+--     Agent và Merge Agent đang dùng cho Pub_CoSo1, Pub_CoSo2, Pub_TraCuu. Xóa
+--     nhầm thì replication sẽ ngừng đồng bộ.
+--   - KHÔNG xóa các job hệ thống của replication như 'Agent history clean up:
+--     distribution', 'Distribution clean up: distribution', 'Expired
+--     subscription clean up', 'Reinitialize subscriptions having data
+--     validation failures', 'Replication agents checkup', ... Đây là job dọn
+--     dẹp/giám sát của Distributor, không thuộc riêng database nào.
+--   - Xóa job không thể hoàn tác (không có thùng rác).
+--   - Job của một publication/subscription CÒN TỒN TẠI thì không xóa trực tiếp
+--     job, mà xóa subscription/publication (giao diện: Replication -> Local
+--     Publications -> chuột phải -> Delete, hoặc chạy các script trong
+--     SQL/Revert). SQL Server sẽ tự xóa các job đi kèm. Chỉ xóa tay những job
+--     mồ côi còn sót lại (database/publication của chúng không còn nữa).
+-- =============================================================================

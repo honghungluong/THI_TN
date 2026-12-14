@@ -1,4 +1,12 @@
-﻿-- Phân quyền Server2
+﻿-- =============================================================================
+-- PHÂN QUYỀN SERVER2 (cơ sở 2, Pub_CoSo2)
+-- Chạy trên  : SERVER2
+-- Chạy sau   : 4_StartSnapshot_Server-0.sql (SERVER2 đã đồng bộ xong, có bảng
+--              BODE, GIAOVIEN_DANGKY, BANGDIEM), 7_CreateSP_LayDeThi_Server-1-2.sql
+-- Nội dung   : tạo Login SINHVIEN, User sv; tạo Role TRUONG, COSO, GIANGVIEN,
+--              SINHVIEN và cấp quyền trên BODE, GIAOVIEN_DANGKY, BANGDIEM
+-- Chạy trước : 9_CreateSP_DangNhap_Server-1-2.sql, 10_CreateLogin_GiangVien_Server-1-2.sql
+-- =============================================================================
 USE [master];
 GO
 

@@ -1,4 +1,11 @@
-﻿-- Phân quyền Server0
+﻿-- =============================================================================
+-- PHÂN QUYỀN SERVER0
+-- Chạy trên  : SERVER0 (server gốc / Publisher)
+-- Chạy sau   : 5_CreateViews_Server-0.sql, 6_CreateSP_SinhVienThi_Server-0.sql
+--              (cần có sẵn view v_GetCoSo, v_GetSinhVien và SP sp_SinhVienThi)
+-- Nội dung   : tạo Login SINHVIEN, User sv, Role SINHVIEN; cấp quyền EXECUTE
+--              sp_SinhVienThi và SELECT v_GetCoSo, v_GetSinhVien cho Role SINHVIEN
+-- =============================================================================
 USE [master];
 GO
 

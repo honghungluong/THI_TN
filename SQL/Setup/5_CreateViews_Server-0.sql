@@ -1,4 +1,8 @@
-﻿USE [TN_CSDLPT];
+﻿-- =============================================================================
+-- Chạy trên  : SERVER0 (server gốc / Publisher)
+-- Nội dung   : tạo view v_GetCoSo, v_GetSinhVien
+-- =============================================================================
+USE [TN_CSDLPT];
 GO
 
 -- v_GetCoSo

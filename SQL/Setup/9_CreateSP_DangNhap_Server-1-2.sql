@@ -1,7 +1,7 @@
 ﻿-- =============================================================================
 -- SP_DANGNHAP: Lấy thông tin phiên đăng nhập của Giảng viên
 -- Chạy trên  : SERVER1 và SERVER2 (từng server một)
--- Chạy sau   : PhanQuyen_Server1.sql / PhanQuyen_Server2.sql (cần có sẵn các Role)
+-- Chạy sau   : 8_PhanQuyen_Server-1.sql / 8_PhanQuyen_Server-2.sql (cần có sẵn các Role)
 --
 -- Luồng A    : GV chọn Cơ sở -> App kết nối thẳng SERVERx bằng Login/Password
 --              của GV (SQL Server xác thực) -> App gọi EXEC dbo.SP_DANGNHAP
@@ -66,7 +66,7 @@ BEGIN
     PRINT N'Đã cấp EXECUTE SP_DANGNHAP cho Role TRUONG.';
 END
 ELSE
-    PRINT N'CẢNH BÁO: Chưa có Role TRUONG - hãy chạy PhanQuyen_ServerX.sql trước.';
+    PRINT N'CẢNH BÁO: Chưa có Role TRUONG - hãy chạy 8_PhanQuyen_Server-X.sql trước.';
 
 IF DATABASE_PRINCIPAL_ID(N'COSO') IS NOT NULL
 BEGIN
@@ -74,7 +74,7 @@ BEGIN
     PRINT N'Đã cấp EXECUTE SP_DANGNHAP cho Role COSO.';
 END
 ELSE
-    PRINT N'CẢNH BÁO: Chưa có Role COSO - hãy chạy PhanQuyen_ServerX.sql trước.';
+    PRINT N'CẢNH BÁO: Chưa có Role COSO - hãy chạy 8_PhanQuyen_Server-X.sql trước.';
 
 IF DATABASE_PRINCIPAL_ID(N'GIANGVIEN') IS NOT NULL
 BEGIN
@@ -82,7 +82,7 @@ BEGIN
     PRINT N'Đã cấp EXECUTE SP_DANGNHAP cho Role GIANGVIEN.';
 END
 ELSE
-    PRINT N'CẢNH BÁO: Chưa có Role GIANGVIEN - hãy chạy PhanQuyen_ServerX.sql trước.';
+    PRINT N'CẢNH BÁO: Chưa có Role GIANGVIEN - hãy chạy 8_PhanQuyen_Server-X.sql trước.';
 GO
 
 -- =============================================================================

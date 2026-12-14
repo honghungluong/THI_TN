@@ -1,5 +1,5 @@
 ﻿-- =============================================================================
--- XÓA LOGIN GIẢNG VIÊN (đảo ngược 9_Create_Login_GiangVien_Server-1-2.sql)
+-- XÓA LOGIN GIẢNG VIÊN (đảo ngược 10_CreateLogin_GiangVien_Server-1-2.sql)
 -- Chạy trên  : SERVER1 và SERVER2 (từng server một), bằng tài khoản sysadmin (sa)
 -- Nên chạy   : TRƯỚC 4_DropDatabase (để còn đọc được bảng GIAOVIEN và role).
 --              Nếu database đã bị xóa, script vẫn tìm login theo default database.

@@ -1,4 +1,10 @@
-﻿-- Phân quyền Server3
+﻿-- =============================================================================
+-- PHÂN QUYỀN SERVER3 (site tra cứu, Pub_TraCuu)
+-- Chạy trên  : SERVER3
+-- Chạy sau   : 4_StartSnapshot_Server-0.sql (SERVER3 đã nhận snapshot/đồng bộ
+--              xong thì mới có các bảng)
+-- Nội dung   : tạo Role TRUONG, COSO, GIANGVIEN (không tạo Login SINHVIEN)
+-- =============================================================================
 USE [TN_CSDLPT];
 GO
 

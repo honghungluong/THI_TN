@@ -1,7 +1,7 @@
 ﻿-- =============================================================================
 -- XÓA LOGIN SINHVIEN Ở CẤP SERVER
 -- Chạy trên  : SERVER0, SERVER1, SERVER2 (từng server một), bằng tài khoản sysadmin (sa)
--- Đảo ngược  : phần tạo Login SINHVIEN trong PhanQuyen_Server0/1/2.sql
+-- Đảo ngược  : phần tạo Login SINHVIEN trong 8_PhanQuyen_Server-0/-1/-2.sql
 --              (SERVER3 không tạo Login SINHVIEN nên không cần chạy)
 -- =============================================================================
 USE [master];
