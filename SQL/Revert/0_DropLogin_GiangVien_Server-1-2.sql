@@ -8,6 +8,7 @@
 --   + Có user trong [TN_CSDLPT] thuộc role TRUONG / COSO / GIANGVIEN
 --   + Tên login trùng MAGV trong bảng GIAOVIEN
 --   + Default database là [TN_CSDLPT]
+-- Gồm cả TR001, nhân viên cơ sở CS<n><xx> (CS101, CS201, ...) và giảng viên.
 -- Login SINHVIEN do 0_DropServerLogin.sql xử lý riêng.
 --
 -- Các bước cho mỗi login:

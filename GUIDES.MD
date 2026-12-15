@@ -37,10 +37,23 @@ Tên file có dạng `<bước>_<HànhĐộng>_Server-<n[-n...]>.sql`; phần `S
 | 8 | `8_PhanQuyen_Server-0.sql`, `8_PhanQuyen_Server-1.sql`, `8_PhanQuyen_Server-2.sql`, `8_PhanQuyen_Server-3.sql` | mỗi file chạy trên đúng server ghi trong tên |
 | 9 | `9_CreateSP_DangNhap_Server-1-2.sql` | Server 1, 2 |
 | 10 | `10_CreateLogin_GiangVien_Server-1-2.sql` (dùng tài khoản `sa`) | Server 1, 2 |
+| 11 | `11_CreateSP_KiemTraMaTonTai_Server-0.sql` (kiểm tra trùng mã khoa / lớp / SV giữa các cơ sở, dùng cho form Khoa, Lớp, Nhập sinh viên) | Server 0 |
 
 Gỡ bỏ thì chạy các file trong `SQL/Revert` theo thứ tự số bước từ `0_` đến `4_`.
 
 ## 3. Phân quyền và bảo mật
+### Quy ước tài khoản
+| Đối tượng | Mã đăng nhập | MAKH (bảng GIAOVIEN) | Role | Có login ở |
+|---|---|---|---|---|
+| Trường | `TR001` | NULL | TRUONG | Server 1 và Server 2 |
+| Nhân viên cơ sở | `CS<n><xx>`: `CS101` = Cơ sở 1, nhân viên 01; `CS201` = Cơ sở 2, nhân viên 01 | NULL (không phải giảng viên) | COSO | chỉ server của cơ sở n |
+| Giảng viên | MAGV (vd `TH001`, `VT001`) | khoa của giảng viên | GIANGVIEN | server của cơ sở chứa khoa đó |
+| Sinh viên | dùng chung login `SINHVIEN` / `sinhvien`, nhập Mã SV khi đăng nhập | - | SINHVIEN | Server 0, 1, 2 |
+
+- Nhân viên cơ sở và Trường được lưu trong bảng `GIAOVIEN` (MAKH = NULL) để `SP_DANGNHAP` lấy được họ tên.
+- Dữ liệu mẫu: `CS101`, `CS201` trong `1_Initialize_Structure_and_Data_Server-0.sql`.
+- Login được tạo bởi `10_CreateLogin_GiangVien_Server-1-2.sql`, mật khẩu mặc định `123`. Chạy lại script này sẽ sửa role theo đúng quy ước.
+
 - [ ] Tạo các role `TRUONG, COSO_1, COSO_2, GIAOVIEN, SINHVIEN` trên mỗi site và cấp quyền theo đề.
 - [ ] SP `sp_dangnhap`: trả về username, tên nhóm và họ tên từ login.
 - [ ] SP `SP_THUCHIENTAOLOGIN`: tạo login, user và gán role (trả về 0/1/2 khi thành công / trùng login / trùng user).

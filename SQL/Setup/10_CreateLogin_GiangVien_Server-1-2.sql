@@ -3,17 +3,21 @@
 -- Chạy trên  : SERVER1 và SERVER2 (từng server một), bằng tài khoản sysadmin (sa)
 -- Chạy sau   : 8_PhanQuyen_Server-1.sql / 8_PhanQuyen_Server-2.sql (cần có sẵn các Role)
 --
--- Cách làm:
---   Quét bảng GIAOVIEN trên server đang chạy, lấy:
---     + Giảng viên thuộc khoa của cơ sở này (GIAOVIEN JOIN KHOA; bảng KHOA
---       ở mỗi server đã được lọc theo cơ sở khi replicate).
---     + Giảng viên được chỉ định role TRUONG (TR001, MAKH = NULL) -> tạo trên
---       CẢ HAI server vì Login không được replicate.
---   Với mỗi giảng viên: tạo Login (tên = MAGV), tạo User (tên = MAGV, đúng
---   quy ước của SP_DANGNHAP), rồi gán Role.
+-- Quy ước tài khoản (xem thêm GUIDES.MD, mục "Quy ước tài khoản"):
+--   + TR001      : Trường (role TRUONG), MAKH = NULL -> có login trên CẢ 2 server.
+--   + CS<n><xx>  : nhân viên cơ sở n, số xx (CS101 = Cơ sở 1 nhân viên 01,
+--                  CS201 = Cơ sở 2 nhân viên 01), MAKH = NULL, role COSO,
+--                  chỉ có login trên server của cơ sở n (so với COSO.MACS của server).
+--   + Giảng viên : MAGV có MAKH thuộc khoa của cơ sở này, role GIANGVIEN.
+--   + Sinh viên  : dùng chung login SINHVIEN (8_PhanQuyen_Server-X.sql).
 --
--- Role mặc định là GIANGVIEN. Muốn đổi role cho ai thì sửa bảng @PhanQuyen.
--- Mật khẩu mặc định cho tất cả: @MatKhau (đổi lại khi demo nếu cần).
+-- Cách làm: quét bảng GIAOVIEN trên server đang chạy theo quy ước trên; với
+-- mỗi người: tạo Login (tên = MAGV), tạo User (tên = MAGV, đúng quy ước của
+-- SP_DANGNHAP), gán đúng 1 role và gỡ khỏi các role TRUONG/COSO/GIANGVIEN khác
+-- (để chạy lại sau khi đổi quy ước thì role cũ được sửa lại).
+--
+-- Muốn chỉ định role riêng cho ai thì thêm vào bảng @PhanQuyen.
+-- Mật khẩu mặc định cho tất cả: @MatKhau = 123 (đổi lại khi demo nếu cần).
 -- Script chạy lại nhiều lần được: Login / User đã có thì bỏ qua.
 -- =============================================================================
 USE [TN_CSDLPT];
@@ -32,21 +36,27 @@ END
 
 DECLARE @MatKhau NVARCHAR(128) = N'123';
 
--- Chỉ định role cho từng người, ai không có trong bảng này là GIANGVIEN
+-- Chỉ định role riêng (ưu tiên hơn quy ước bên dưới)
 DECLARE @PhanQuyen TABLE (MAGV CHAR(8) PRIMARY KEY, ROLENAME SYSNAME NOT NULL);
 INSERT INTO @PhanQuyen (MAGV, ROLENAME) VALUES
-    ('TR001', N'TRUONG'),
-    ('TH001', N'COSO'),
-    ('VT001', N'COSO');
+    ('TR001', N'TRUONG');
 
--- Danh sách giảng viên cần tạo login trên server này
+-- Cơ sở của server này (bảng COSO ở mỗi site chỉ có cơ sở của nó, vd 'CS1')
+DECLARE @MACS NCHAR(3) = (SELECT TOP 1 RTRIM(MACS) FROM dbo.COSO);
+
+-- Danh sách cần tạo login trên server này
 DECLARE @DanhSach TABLE (MAGV SYSNAME PRIMARY KEY, ROLENAME SYSNAME NOT NULL);
 INSERT INTO @DanhSach (MAGV, ROLENAME)
-SELECT RTRIM(GV.MAGV), ISNULL(PQ.ROLENAME, N'GIANGVIEN')
+SELECT RTRIM(GV.MAGV),
+       CASE WHEN PQ.ROLENAME IS NOT NULL THEN PQ.ROLENAME
+            WHEN GV.MAKH IS NULL AND GV.MAGV LIKE 'CS[0-9][0-9][0-9]%' THEN N'COSO'
+            ELSE N'GIANGVIEN' END
 FROM dbo.GIAOVIEN AS GV
 LEFT JOIN @PhanQuyen AS PQ ON PQ.MAGV = GV.MAGV
-WHERE GV.MAKH IN (SELECT K.MAKH FROM dbo.KHOA AS K)   -- GV thuộc cơ sở này
-   OR PQ.ROLENAME = N'TRUONG';                         -- TRUONG có mặt ở mọi cơ sở
+WHERE PQ.ROLENAME = N'TRUONG'                                  -- TRUONG có mặt ở mọi cơ sở
+   OR (GV.MAKH IS NULL AND GV.MAGV LIKE 'CS[0-9][0-9][0-9]%'   -- nhân viên của cơ sở này
+       AND N'CS' + SUBSTRING(GV.MAGV, 3, 1) = @MACS)
+   OR GV.MAKH IN (SELECT K.MAKH FROM dbo.KHOA AS K);           -- giảng viên thuộc cơ sở này
 
 DECLARE @MAGV SYSNAME, @ROLE SYSNAME, @sql NVARCHAR(MAX);
 
@@ -78,8 +88,24 @@ BEGIN
             PRINT N'  Đã tạo User [' + @MAGV + N'].';
         END
 
-        -- 3. Gán role
-        IF IS_ROLEMEMBER(@ROLE, @MAGV) <> 1
+        -- 3. Gán role: gỡ khỏi role TRUONG/COSO/GIANGVIEN khác (nếu có), rồi thêm vào role đúng
+        DECLARE @RoleKhac SYSNAME;
+        DECLARE curRole CURSOR LOCAL FAST_FORWARD FOR
+            SELECT R FROM (VALUES (N'TRUONG'), (N'COSO'), (N'GIANGVIEN')) AS X(R)
+            WHERE R <> @ROLE AND IS_ROLEMEMBER(R, @MAGV) = 1;
+        OPEN curRole;
+        FETCH NEXT FROM curRole INTO @RoleKhac;
+        WHILE @@FETCH_STATUS = 0
+        BEGIN
+            SET @sql = N'ALTER ROLE ' + QUOTENAME(@RoleKhac) + N' DROP MEMBER ' + QUOTENAME(@MAGV) + N';';
+            EXEC sp_executesql @sql;
+            PRINT N'  Đã gỡ [' + @MAGV + N'] khỏi role ' + @RoleKhac + N'.';
+            FETCH NEXT FROM curRole INTO @RoleKhac;
+        END
+        CLOSE curRole;
+        DEALLOCATE curRole;
+
+        IF ISNULL(IS_ROLEMEMBER(@ROLE, @MAGV), 0) <> 1
         BEGIN
             SET @sql = N'ALTER ROLE ' + QUOTENAME(@ROLE) + N' ADD MEMBER ' + QUOTENAME(@MAGV) + N';';
             EXEC sp_executesql @sql;

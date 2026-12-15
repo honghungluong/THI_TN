@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Data;
 using System.Data.SqlClient;
+using System.Drawing;
 using System.Windows.Forms;
 
 namespace THITN.Forms
@@ -171,9 +172,13 @@ namespace THITN.Forms
 
                 // Bước 2: Sinh viên -> FormThi; thi xong (đóng FormThi) thì quay lại form
                 // đăng nhập ở bước 1 cho sinh viên tiếp theo
+                Screen manHinhThi = Screen.FromControl(this);
                 Hide();
                 using (FormThi fThi = new FormThi())
+                {
+                    DatGiuaManHinh(fThi, manHinhThi); // mở trên cùng màn hình với form đăng nhập
                     fThi.ShowDialog();
+                }
                 HuyTraCuuSinhVien();
                 txtLogin.Clear();
                 Show();
@@ -183,11 +188,42 @@ namespace THITN.Forms
 
             if (!DangNhapGiangVien(login, pass)) return;
 
-            // Giảng viên -> FormMain; khi form chính đóng thì thoát ứng dụng
+            // Giảng viên -> FormMain. Đăng xuất (menu Hệ thống) thì quay lại form đăng nhập;
+            // đóng FormMain bằng nút X hoặc menu Thoát thì thoát ứng dụng
+            // FormMain mở phóng to trên CÙNG màn hình với form đăng nhập (máy nhiều màn hình)
+            Screen manHinh = Screen.FromControl(this);
             Hide();
+            bool dangXuat;
             using (FormMain fMain = new FormMain())
+            {
+                fMain.WindowState = FormWindowState.Normal;
+                fMain.StartPosition = FormStartPosition.Manual;
+                fMain.Bounds = manHinh.WorkingArea;
+                fMain.Load += (s, ev) => fMain.WindowState = FormWindowState.Maximized;
                 fMain.ShowDialog();
-            Close();
+                dangXuat = fMain.DangXuat;
+                manHinh = Screen.FromControl(fMain); // quay lại đăng nhập trên màn hình FormMain đang ở
+            }
+            if (!dangXuat)
+            {
+                Close();
+                return;
+            }
+            if (Program.conn.State == ConnectionState.Open) Program.conn.Close();
+            Program.username = Program.mHoten = Program.mGroup = "";
+            txtPass.Clear();
+            DatGiuaManHinh(this, manHinh);
+            Show();
+            txtPass.Focus();
+        }
+
+        // Đặt form f ở giữa vùng làm việc của màn hình sc
+        private static void DatGiuaManHinh(Form f, Screen sc)
+        {
+            Rectangle vung = sc.WorkingArea;
+            f.StartPosition = FormStartPosition.Manual;
+            f.Location = new Point(vung.Left + Math.Max(0, (vung.Width - f.Width) / 2),
+                                   vung.Top + Math.Max(0, (vung.Height - f.Height) / 2));
         }
 
         // Luồng Giảng viên: chọn cơ sở -> kết nối bằng login/password của GV -> SP_DANGNHAP

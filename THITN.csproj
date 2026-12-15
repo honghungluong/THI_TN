@@ -67,6 +67,79 @@
     <Compile Include="Forms\FormThi.Designer.cs">
       <DependentUpon>FormThi.cs</DependentUpon>
     </Compile>
+    <Compile Include="Forms\FormTaoLogin.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FormTaoLogin.Designer.cs">
+      <DependentUpon>FormTaoLogin.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FormKhoa.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FormKhoa.Designer.cs">
+      <DependentUpon>FormKhoa.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FormLop.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FormLop.Designer.cs">
+      <DependentUpon>FormLop.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FormSinhVien.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FormSinhVien.Designer.cs">
+      <DependentUpon>FormSinhVien.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FormGiangVien.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FormGiangVien.Designer.cs">
+      <DependentUpon>FormGiangVien.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FormMonHoc.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FormMonHoc.Designer.cs">
+      <DependentUpon>FormMonHoc.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FormBoDe.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FormBoDe.Designer.cs">
+      <DependentUpon>FormBoDe.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FormDangKyThi.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FormDangKyThi.Designer.cs">
+      <DependentUpon>FormDangKyThi.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FormThiThu.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FormThiThu.Designer.cs">
+      <DependentUpon>FormThiThu.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FormBaoCaoDSDK.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FormBaoCaoDSDK.Designer.cs">
+      <DependentUpon>FormBaoCaoDSDK.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FormBaoCaoBangDiem.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FormBaoCaoBangDiem.Designer.cs">
+      <DependentUpon>FormBaoCaoBangDiem.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FormBaoCaoKetQua.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FormBaoCaoKetQua.Designer.cs">
+      <DependentUpon>FormBaoCaoKetQua.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\TroGiupNhapLieu.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <EmbeddedResource Include="Forms\FormDangNhap.resx">
@@ -74,6 +147,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\FormMain.resx">
       <DependentUpon>FormMain.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FormSinhVien.resx">
+      <DependentUpon>FormSinhVien.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\FormThi.resx">
       <DependentUpon>FormThi.cs</DependentUpon>

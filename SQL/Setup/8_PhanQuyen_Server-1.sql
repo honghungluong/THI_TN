@@ -62,6 +62,9 @@ GO
 -- 1.4. Thêm quyền db_accessadmin cho role TRUONG
 ALTER ROLE [db_accessadmin] ADD MEMBER [TRUONG];
 GO
+-- 1.5. TRUONG được quản lý KHOA (thêm / sửa / xóa khoa trong FormKhoa)
+GRANT INSERT, UPDATE, DELETE ON dbo.KHOA TO [TRUONG];
+GO
 
 -- 2. Tạo Database Role với tên là 'COSO'
 IF NOT EXISTS (SELECT 1 FROM sys.database_principals WHERE [name] = N'COSO' AND [type] = 'R')
