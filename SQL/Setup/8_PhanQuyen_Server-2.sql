@@ -65,6 +65,9 @@ GO
 -- 1.5. TRUONG được quản lý KHOA (thêm / sửa / xóa khoa trong FormKhoa)
 GRANT INSERT, UPDATE, DELETE ON dbo.KHOA TO [TRUONG];
 GO
+-- 1.6. TRUONG được quản lý LOP (thêm / sửa / xóa lớp của mọi cơ sở trong FormLop)
+GRANT INSERT, UPDATE, DELETE ON dbo.LOP TO [TRUONG];
+GO
 
 -- 2. Tạo Database Role với tên là 'COSO'
 IF NOT EXISTS (SELECT 1 FROM sys.database_principals WHERE [name] = N'COSO' AND [type] = 'R')

@@ -90,11 +90,11 @@ namespace THITN.Forms
             CapNhatStatus();
         }
 
-        // Thanh chọn cơ sở (chỉ TRUONG): ẩn khi form con đang mở là FormKhoa (FormKhoa tự đọc mọi cơ sở),
+        // Thanh chọn cơ sở (chỉ TRUONG): ẩn khi form con đang mở là FormKhoa / FormLop (2 form này tự đọc mọi cơ sở),
         // hiện lại khi chuyển sang form con khác hoặc không còn form con nào
         private void CapNhatThanhCoSo()
         {
-            bool hien = Program.mGroup == "TRUONG" && !(ActiveMdiChild is FormKhoa);
+            bool hien = Program.mGroup == "TRUONG" && !(ActiveMdiChild is FormKhoa || ActiveMdiChild is FormLop);
             if (toolStripCoSo.Visible == hien) return;
             SuspendLayout();
             toolStripCoSo.Visible = hien;
