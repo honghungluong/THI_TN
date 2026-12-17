@@ -37,7 +37,8 @@ namespace THITN.Forms
             // Hệ thống
             mnuTaoLogin.Visible = laTruong || laCoSo;
 
-            // Danh mục: mọi nhóm đều xem được (TRUONG chỉ xem, phần chặn sửa làm trong từng form)
+            // Danh mục: chỉ TRUONG và COSO (quyền sửa từng danh mục kiểm tra trong từng form); GIANGVIEN không thấy
+            mnuDanhMuc.Visible = laTruong || laCoSo;
 
             // Bộ đề, Thi: chỉ GIANGVIEN và COSO; TRUONG không được
             mnuBoDe.Visible = laGiangVien || laCoSo;

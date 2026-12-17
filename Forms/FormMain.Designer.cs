@@ -39,6 +39,7 @@
             this.mnuSinhVien = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuGiangVien = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuMonHoc = new System.Windows.Forms.ToolStripMenuItem();
+            this.sepMonHoc = new System.Windows.Forms.ToolStripSeparator();
             this.mnuBoDe = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuNhapCauHoi = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuThi = new System.Windows.Forms.ToolStripMenuItem();
@@ -110,6 +111,7 @@
             this.mnuKhoa,
             this.mnuLop,
             this.mnuMonHoc,
+            this.sepMonHoc,
             this.mnuSinhVien,
             this.mnuGiangVien});
             this.mnuDanhMuc.Name = "mnuDanhMuc";
@@ -150,6 +152,11 @@
             this.mnuMonHoc.Size = new System.Drawing.Size(180, 24);
             this.mnuMonHoc.Text = "Môn học";
             this.mnuMonHoc.Click += new System.EventHandler(this.mnuMonHoc_Click);
+            // 
+            // sepMonHoc
+            // 
+            this.sepMonHoc.Name = "sepMonHoc";
+            this.sepMonHoc.Size = new System.Drawing.Size(177, 6);
             // 
             // mnuBoDe
             // 
@@ -301,6 +308,7 @@
         private System.Windows.Forms.ToolStripMenuItem mnuSinhVien;
         private System.Windows.Forms.ToolStripMenuItem mnuGiangVien;
         private System.Windows.Forms.ToolStripMenuItem mnuMonHoc;
+        private System.Windows.Forms.ToolStripSeparator sepMonHoc;
         private System.Windows.Forms.ToolStripMenuItem mnuBoDe;
         private System.Windows.Forms.ToolStripMenuItem mnuNhapCauHoi;
         private System.Windows.Forms.ToolStripMenuItem mnuThi;
