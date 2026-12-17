@@ -54,6 +54,15 @@ Gỡ bỏ thì chạy các file trong `SQL/Revert` theo thứ tự số bước 
 - Dữ liệu mẫu: `CS101`, `CS201` trong `1_Initialize_Structure_and_Data_Server-0.sql`.
 - Login được tạo bởi `10_CreateLogin_GiangVien_Server-1-2.sql`, mật khẩu mặc định `123`. Chạy lại script này sẽ sửa role theo đúng quy ước.
 
+### Quyền theo nhóm trên các danh mục
+| Nhóm | Khoa | Lớp | Môn học | Sinh viên |
+|---|---|---|---|---|
+| TRUONG | Thêm / sửa / xóa (mọi cơ sở) | Chỉ xem (mọi cơ sở) | Chỉ xem | Thêm / sửa / xóa (mọi cơ sở) |
+| COSO | Thêm / sửa / xóa (cơ sở mình) | Thêm / sửa / xóa (cơ sở mình) | Thêm / sửa / xóa | Thêm / sửa / xóa (cơ sở mình) |
+| GIANGVIEN | Không thấy menu Danh mục | Không thấy | Không thấy | Không thấy |
+
+- Quyền DB của TRUONG: `GRANT` trên KHOA, SINHVIEN; `REVOKE` trên LOP, MONHOC (mục 1.5 - 1.7 trong `8_PhanQuyen_Server-1/-2.sql`). COSO là db_owner.
+
 - [ ] Tạo các role `TRUONG, COSO_1, COSO_2, GIAOVIEN, SINHVIEN` trên mỗi site và cấp quyền theo đề.
 - [ ] SP `sp_dangnhap`: trả về username, tên nhóm và họ tên từ login.
 - [ ] SP `SP_THUCHIENTAOLOGIN`: tạo login, user và gán role (trả về 0/1/2 khi thành công / trùng login / trùng user).

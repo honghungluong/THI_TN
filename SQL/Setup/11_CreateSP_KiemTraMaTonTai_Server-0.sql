@@ -13,6 +13,7 @@
 --   @loai        : 'MAKH' | 'TENKH' | 'MALOP' | 'TENLOP' | 'MASV' | 'MAMH' | 'TENMH'
 --                  | 'MAMH_DUNG' (số dòng BODE + GIAOVIEN_DANGKY + BANGDIEM của mọi
 --                  cơ sở đang dùng môn @ma -> > 0 thì không được xóa môn)
+--                  | 'MASV_DUNG' (số dòng BANGDIEM của sinh viên @ma -> > 0 thì không xóa SV)
 --   @ma          : giá trị cần kiểm tra
 --   @boquamalop  : (chỉ dùng với 'TENLOP') bỏ qua lớp có mã này - dùng khi
 --                  sửa tên của chính lớp đó
@@ -60,8 +61,10 @@ BEGIN
         SELECT (SELECT COUNT(*) FROM dbo.BODE WHERE MAMH = @ma)
              + (SELECT COUNT(*) FROM dbo.GIAOVIEN_DANGKY WHERE MAMH = @ma)
              + (SELECT COUNT(*) FROM dbo.BANGDIEM WHERE MAMH = @ma);
+    ELSE IF @loai = 'MASV_DUNG'
+        SELECT COUNT(*) FROM dbo.BANGDIEM WHERE MASV = @ma;
     ELSE
-        RAISERROR(N'@loai không hợp lệ (MAKH | TENKH | MALOP | TENLOP | MASV | MAMH | TENMH | MAMH_DUNG).', 16, 1);
+        RAISERROR(N'@loai không hợp lệ (MAKH | TENKH | MALOP | TENLOP | MASV | MAMH | TENMH | MAMH_DUNG | MASV_DUNG).', 16, 1);
 END
 GO
 

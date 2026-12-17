@@ -11,7 +11,7 @@ namespace THITN.Forms
     // MÔN HỌC: danh sách môn học + tìm theo tên môn (giống FormKhoa / FormLop).
     // MONHOC được nhân bản đầy đủ (không lọc) xuống mọi cơ sở, nên đọc / ghi trên server đang đăng nhập;
     // thay đổi sẽ được merge qua SERVER0 sang cơ sở còn lại.
-    //   TRUONG, COSO : Thêm / Sửa / Xóa / Phục hồi.   GIANGVIEN : chỉ xem.
+    //   COSO : Thêm / Sửa / Xóa / Phục hồi.   TRUONG, GIANGVIEN : chỉ xem.
     // Nhập qua khung "Thông tin môn học"; mỗi thao tác ghi NGAY vào CSDL:
     //   Thêm      : xóa trắng khung để nhập môn mới -> bấm "Thêm mới" để lưu
     //   Chọn dòng : nút đổi thành "Cập nhật" -> sửa tên môn và lưu
@@ -42,7 +42,7 @@ namespace THITN.Forms
 
         private void FormMonHoc_Load(object sender, EventArgs e)
         {
-            coQuyenSua = Program.mGroup == "COSO" || Program.mGroup == "TRUONG";
+            coQuyenSua = Program.mGroup == "COSO"; // TRUONG, GIANGVIEN chỉ xem môn học
             dgvMonHoc.ReadOnly = true; // nhập liệu qua khung Thông tin môn học
             btnThem.Enabled = coQuyenSua;
             lblTieuDe.Text = coQuyenSua ? "QUẢN LÝ MÔN HỌC" : "MÔN HỌC (CHỈ XEM)";

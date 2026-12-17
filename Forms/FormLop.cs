@@ -10,9 +10,9 @@ namespace THITN.Forms
 {
     // NHẬP LỚP: danh sách lớp + tìm theo tên lớp, lọc theo khoa (giống FormKhoa).
     //   TRUONG    : lớp của TẤT CẢ cơ sở (đọc trực tiếp từ từng server phân mảnh trong v_GetCoSo,
-    //               bằng login TRUONG); thêm lớp thì chọn Cơ sở rồi chọn Khoa của cơ sở đó.
+    //               bằng login TRUONG); CHỈ XEM.
     //   COSO      : lớp của cơ sở mình; chỉ chọn được khoa thuộc cơ sở mình.
-    //   GIANGVIEN : chỉ xem.
+    //   GIANGVIEN : chỉ xem.  (Chỉ COSO được thêm / sửa / xóa lớp.)
     // Nhập qua khung "Thông tin lớp"; mỗi thao tác ghi NGAY vào CSDL ở server của cơ sở chứa lớp:
     //   Thêm      : xóa trắng khung để nhập lớp mới -> bấm "Thêm mới" để lưu
     //   Chọn dòng : nút đổi thành "Cập nhật" -> sửa tên lớp / đổi sang khoa khác CÙNG cơ sở
@@ -49,7 +49,7 @@ namespace THITN.Forms
         private void FormLop_Load(object sender, EventArgs e)
         {
             laTruong = Program.mGroup == "TRUONG";
-            coQuyenSua = Program.mGroup == "COSO" || laTruong;
+            coQuyenSua = Program.mGroup == "COSO"; // TRUONG chỉ xem lớp (của mọi cơ sở)
             dgvLop.ReadOnly = true; // nhập liệu qua khung Thông tin lớp
             btnThem.Enabled = coQuyenSua;
             colTENCS.Visible = laTruong;
@@ -177,7 +177,7 @@ namespace THITN.Forms
             switch (Program.mGroup)
             {
                 case "TRUONG":
-                    lblTieuDe.Text = "QUẢN LÝ LỚP";
+                    lblTieuDe.Text = "DANH SÁCH LỚP (CHỈ XEM)";
                     break;
                 case "COSO":
                     lblTieuDe.Text = tenCoSo.Length > 0 ? "QUẢN LÝ LỚP - " + tenCoSo.Trim().ToUpper() : "QUẢN LÝ LỚP";
