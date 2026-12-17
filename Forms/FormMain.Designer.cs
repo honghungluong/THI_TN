@@ -109,9 +109,9 @@
             this.mnuDanhMuc.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.mnuKhoa,
             this.mnuLop,
+            this.mnuMonHoc,
             this.mnuSinhVien,
-            this.mnuGiangVien,
-            this.mnuMonHoc});
+            this.mnuGiangVien});
             this.mnuDanhMuc.Name = "mnuDanhMuc";
             this.mnuDanhMuc.Size = new System.Drawing.Size(84, 23);
             this.mnuDanhMuc.Text = "Danh mục";
@@ -271,7 +271,7 @@
             this.Controls.Add(this.menuStrip);
             this.IsMdiContainer = true;
             this.MainMenuStrip = this.menuStrip;
-            this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.Margin = new System.Windows.Forms.Padding(2);
             this.Name = "FormMain";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Quản lý thi trắc nghiệm";

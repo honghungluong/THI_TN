@@ -37,7 +37,7 @@ Tên file có dạng `<bước>_<HànhĐộng>_Server-<n[-n...]>.sql`; phần `S
 | 8 | `8_PhanQuyen_Server-0.sql`, `8_PhanQuyen_Server-1.sql`, `8_PhanQuyen_Server-2.sql`, `8_PhanQuyen_Server-3.sql` | mỗi file chạy trên đúng server ghi trong tên |
 | 9 | `9_CreateSP_DangNhap_Server-1-2.sql` | Server 1, 2 |
 | 10 | `10_CreateLogin_GiangVien_Server-1-2.sql` (dùng tài khoản `sa`) | Server 1, 2 |
-| 11 | `11_CreateSP_KiemTraMaTonTai_Server-0.sql` (kiểm tra trùng mã khoa / lớp / SV giữa các cơ sở, dùng cho form Khoa, Lớp, Nhập sinh viên) | Server 0 |
+| 11 | `11_CreateSP_KiemTraMaTonTai_Server-0.sql` (kiểm tra trùng mã khoa / lớp / SV / môn học giữa các cơ sở, môn học đã được dùng chưa; dùng cho form Khoa, Lớp, Nhập sinh viên, Môn học) | Server 0 |
 
 Gỡ bỏ thì chạy các file trong `SQL/Revert` theo thứ tự số bước từ `0_` đến `4_`.
 

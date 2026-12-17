@@ -69,7 +69,8 @@ namespace THITN.Forms
         }
 
         // Gọi sp_KiemTraMaTonTai trên SERVER0 (có dữ liệu mọi cơ sở). Trả về số bản ghi trùng.
-        public static bool DaTonTai(SqlConnection c0, string loai, string ma, string boQuaMaLop = null, string boQuaMaKhoa = null)
+        public static bool DaTonTai(SqlConnection c0, string loai, string ma, string boQuaMaLop = null, string boQuaMaKhoa = null,
+                                    string boQuaMaMon = null)
         {
             using (SqlCommand cmd = new SqlCommand("dbo.sp_KiemTraMaTonTai", c0))
             {
@@ -78,6 +79,7 @@ namespace THITN.Forms
                 cmd.Parameters.AddWithValue("@ma", ma);
                 cmd.Parameters.AddWithValue("@boquamalop", (object)boQuaMaLop ?? DBNull.Value);
                 cmd.Parameters.AddWithValue("@boquamakh", (object)boQuaMaKhoa ?? DBNull.Value);
+                if (boQuaMaMon != null) cmd.Parameters.AddWithValue("@boquamamh", boQuaMaMon);
                 return Convert.ToInt32(cmd.ExecuteScalar()) > 0;
             }
         }
