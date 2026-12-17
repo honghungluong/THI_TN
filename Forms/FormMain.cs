@@ -72,8 +72,10 @@ namespace THITN.Forms
             string serverMoi = cmbCoSo.ComboBox.SelectedValue as string;
             if (string.IsNullOrEmpty(serverMoi) || serverMoi == Program.servername) return;
 
-            // Đóng các form con đang mở vì chúng đang dùng dữ liệu của cơ sở cũ
-            foreach (Form f in MdiChildren) f.Close();
+            // Đóng các form con đang dùng dữ liệu của cơ sở cũ; FormLop / FormMonHoc / FormSinhVien (TRUONG xem theo cơ sở)
+            // giữ lại và nạp lại; FormKhoa không phụ thuộc cơ sở đang chọn nên cũng giữ lại
+            foreach (Form f in MdiChildren)
+                if (!(f is FormLop || f is FormKhoa || f is FormSinhVien || f is FormMonHoc)) f.Close();
 
             // Kết nối lại bằng chính login/password của giảng viên (TRUONG có login trên cả 2 cơ sở)
             string serverCu = Program.servername;
@@ -89,14 +91,17 @@ namespace THITN.Forms
             }
             Program.mChinhanh = cmbCoSo.SelectedIndex;
             CapNhatStatus();
+            foreach (Form f in MdiChildren)
+                if (f is FormLop fLop) fLop.NapLai();
+                else if (f is FormMonHoc fMon) fMon.NapLai();
+                else if (f is FormSinhVien fSV) fSV.NapLai();
         }
 
-        // Thanh chọn cơ sở (chỉ TRUONG): ẩn khi form con đang mở là FormKhoa / FormLop / FormSinhVien (tự đọc mọi cơ sở) hoặc FormMonHoc (môn học có ở mọi cơ sở),
+        // Thanh chọn cơ sở (chỉ TRUONG): ẩn khi form con đang mở là FormKhoa (FormKhoa tự đọc mọi cơ sở),
         // hiện lại khi chuyển sang form con khác hoặc không còn form con nào
         private void CapNhatThanhCoSo()
         {
-            bool hien = Program.mGroup == "TRUONG" && !(ActiveMdiChild is FormKhoa || ActiveMdiChild is FormLop || ActiveMdiChild is FormMonHoc
-                                                    || ActiveMdiChild is FormSinhVien);
+            bool hien = Program.mGroup == "TRUONG" && !(ActiveMdiChild is FormKhoa);
             if (toolStripCoSo.Visible == hien) return;
             SuspendLayout();
             toolStripCoSo.Visible = hien;

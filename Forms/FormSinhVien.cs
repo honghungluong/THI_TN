@@ -9,8 +9,8 @@ using static THITN.Forms.TroGiupNhapLieu;
 namespace THITN.Forms
 {
     // NHẬP SINH VIÊN: danh sách lớp (bên trái) + sinh viên của lớp đang chọn (subform, bên phải).
-    //   TRUONG    : lớp + sinh viên của TẤT CẢ cơ sở (đọc trực tiếp từ từng server phân mảnh trong v_GetCoSo,
-    //               bằng login TRUONG); thêm / sửa / xóa sinh viên ở server của cơ sở chứa lớp.
+    //   TRUONG    : CHỈ XEM lớp + sinh viên của cơ sở đang chọn trên thanh "Cơ sở" của FormMain
+    //               (đổi cơ sở -> FormMain gọi NapLai() để đọc lại từ server mới).
     //   COSO      : lớp + sinh viên của cơ sở mình.
     //   GIANGVIEN : chỉ xem.
     // Lớp được quản lý ở FormLop (form này không thêm / xóa lớp).
@@ -53,9 +53,9 @@ namespace THITN.Forms
         private void FormSinhVien_Load(object sender, EventArgs e)
         {
             laTruong = Program.mGroup == "TRUONG";
-            coQuyenSua = Program.mGroup == "COSO" || laTruong;
+            coQuyenSua = Program.mGroup == "COSO"; // TRUONG, GIANGVIEN chỉ xem
             btnThem.Enabled = coQuyenSua;
-            colTENCS.Visible = laTruong;
+            colTENCS.Visible = false; // mỗi lần chỉ hiện 1 cơ sở
 
             bdsLop.CurrentChanged += (s, a) => { if (!dangNap) DoiLop(); };
             bdsSinhVien.CurrentChanged += (s, a) => { if (!dangNap) HienThiChiTiet(); };
@@ -75,13 +75,8 @@ namespace THITN.Forms
             dtSV.Columns.Add("NGAYSINH", typeof(DateTime));
             foreach (string c in new[] { "DIACHI", "MALOP", "SERVER" }) dtSV.Columns.Add(c);
 
-            // TRUONG: đọc từ mọi server phân mảnh; nhóm khác: chỉ server đang đăng nhập
-            List<string> dsServer = new List<string>();
-            DataTable dspm = Program.bds_dspm.DataSource as DataTable;
-            if (laTruong && dspm != null)
-                foreach (DataRow r in dspm.Rows) dsServer.Add(Chuoi(r["TENSERVER"]));
-            else
-                dsServer.Add(Program.servername);
+            // Mọi nhóm: chỉ server đang kết nối (TRUONG chọn cơ sở trên thanh "Cơ sở" của FormMain)
+            List<string> dsServer = new List<string> { Program.servername };
 
             List<string> loi = new List<string>();
             foreach (string server in dsServer)
@@ -126,7 +121,7 @@ namespace THITN.Forms
                 maCoSo = Chuoi(dtCoSo.Rows[0]["MACS"]);
                 tenCoSo = Chuoi(dtCoSo.Rows[0]["TENCS"]);
             }
-            lblCoSo.Text = laTruong ? "Tất cả cơ sở (" + dtCoSo.Rows.Count + ")" : "Cơ sở: " + maCoSo + " - " + tenCoSo;
+            lblCoSo.Text = "Cơ sở: " + maCoSo + " - " + tenCoSo;
             DatTieuDe();
 
             ThemCotTimKiem(dtLop, "TENLOP", "TIM");
@@ -174,7 +169,7 @@ namespace THITN.Forms
             switch (Program.mGroup)
             {
                 case "TRUONG":
-                    lblTieuDe.Text = "QUẢN LÝ SINH VIÊN";
+                    lblTieuDe.Text = "DANH SÁCH SINH VIÊN" + (tenCoSo.Length > 0 ? " - " + tenCoSo.Trim().ToUpper() : "") + " (CHỈ XEM)";
                     break;
                 case "COSO":
                     lblTieuDe.Text = tenCoSo.Length > 0 ? "QUẢN LÝ SINH VIÊN - " + tenCoSo.Trim().ToUpper() : "QUẢN LÝ SINH VIÊN";
@@ -223,8 +218,7 @@ namespace THITN.Forms
         {
             DataRow lop = LopDangChon;
             lblLopDangChon.Text = lop == null ? "Chưa chọn lớp"
-                : "Sinh viên của lớp " + Chuoi(lop["MALOP"]) + " - " + Chuoi(lop["TENLOP"])
-                  + (laTruong ? " (" + Chuoi(lop["TENCS"]) + ")" : "");
+                : "Sinh viên của lớp " + Chuoi(lop["MALOP"]) + " - " + Chuoi(lop["TENLOP"]);
             LocSinhVien();
             HienThiChiTiet();
             CapNhatNut();
@@ -571,6 +565,15 @@ namespace THITN.Forms
         }
 
         // ===================== LÀM MỚI =====================
+        // FormMain gọi khi TRUONG đổi cơ sở trên thanh "Cơ sở": đọc lại từ server mới
+        public void NapLai()
+        {
+            nganXep.Clear();
+            txtTimLop.Clear();
+            txtTimSV.Clear();
+            NapDuLieu(null, null);
+        }
+
         private void btnLamMoi_Click(object sender, EventArgs e)
         {
             NapDuLieu(LopDangChon != null ? Chuoi(LopDangChon["MALOP"]) : null,

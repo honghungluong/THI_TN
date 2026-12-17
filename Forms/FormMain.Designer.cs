@@ -136,7 +136,7 @@
             // 
             this.mnuSinhVien.Name = "mnuSinhVien";
             this.mnuSinhVien.Size = new System.Drawing.Size(180, 24);
-            this.mnuSinhVien.Text = "Nhập sinh viên";
+            this.mnuSinhVien.Text = "Sinh viên";
             this.mnuSinhVien.Click += new System.EventHandler(this.mnuSinhVien_Click);
             // 
             // mnuGiangVien

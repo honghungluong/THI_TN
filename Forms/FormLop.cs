@@ -9,8 +9,8 @@ using static THITN.Forms.TroGiupNhapLieu;
 namespace THITN.Forms
 {
     // NHẬP LỚP: danh sách lớp + tìm theo tên lớp, lọc theo khoa (giống FormKhoa).
-    //   TRUONG    : lớp của TẤT CẢ cơ sở (đọc trực tiếp từ từng server phân mảnh trong v_GetCoSo,
-    //               bằng login TRUONG); CHỈ XEM.
+    //   TRUONG    : CHỈ XEM lớp của cơ sở đang chọn trên thanh "Cơ sở" của FormMain
+    //               (đổi cơ sở -> FormMain gọi NapLai() để đọc lại từ server mới).
     //   COSO      : lớp của cơ sở mình; chỉ chọn được khoa thuộc cơ sở mình.
     //   GIANGVIEN : chỉ xem.  (Chỉ COSO được thêm / sửa / xóa lớp.)
     // Nhập qua khung "Thông tin lớp"; mỗi thao tác ghi NGAY vào CSDL ở server của cơ sở chứa lớp:
@@ -52,7 +52,14 @@ namespace THITN.Forms
             coQuyenSua = Program.mGroup == "COSO"; // TRUONG chỉ xem lớp (của mọi cơ sở)
             dgvLop.ReadOnly = true; // nhập liệu qua khung Thông tin lớp
             btnThem.Enabled = coQuyenSua;
-            colTENCS.Visible = laTruong;
+            colTENCS.Visible = false; // mỗi lần chỉ hiện lớp của 1 cơ sở
+            if (laTruong)
+            {
+                // TRUONG chỉ xem: ẩn hẳn các nút sửa (code phía sau chỉ đổi Enabled/Text, không bật Visible lại)
+                btnThem.Visible = btnPhucHoi.Visible = sep1.Visible = false;
+                btnLuu.Visible = false;
+                pnlNutLuoi.Visible = false; // nút Xóa lớp; phím Delete cũng không chạy vì btnXoa luôn bị tắt
+            }
 
             bdsLop.CurrentChanged += (s, a) => { if (!dangNap) HienThiChiTiet(); };
             NapDuLieu(null);
@@ -69,13 +76,8 @@ namespace THITN.Forms
             dtLop = new DataTable("LOP");
             foreach (string c in new[] { "MALOP", "TENLOP", "MAKH", "TENKH", "MACS", "TENCS", "SERVER" }) dtLop.Columns.Add(c);
 
-            // TRUONG: đọc từ mọi server phân mảnh; nhóm khác: chỉ server đang đăng nhập
-            List<string> dsServer = new List<string>();
-            DataTable dspm = Program.bds_dspm.DataSource as DataTable;
-            if (laTruong && dspm != null)
-                foreach (DataRow r in dspm.Rows) dsServer.Add(Chuoi(r["TENSERVER"]));
-            else
-                dsServer.Add(Program.servername);
+            // Mọi nhóm: chỉ server đang kết nối (TRUONG chọn cơ sở trên thanh "Cơ sở" của FormMain)
+            List<string> dsServer = new List<string> { Program.servername };
 
             List<string> loi = new List<string>();
             foreach (string server in dsServer)
@@ -115,7 +117,7 @@ namespace THITN.Forms
                 maCoSo = Chuoi(dtCoSo.Rows[0]["MACS"]);
                 tenCoSo = Chuoi(dtCoSo.Rows[0]["TENCS"]);
             }
-            lblCoSo.Text = laTruong ? "Tất cả cơ sở (" + dtCoSo.Rows.Count + ")" : "Cơ sở: " + maCoSo + " - " + tenCoSo;
+            lblCoSo.Text = "Cơ sở: " + maCoSo + " - " + tenCoSo;
             DatTieuDe();
 
             // Lọc theo khoa: "(Tất cả)" + các khoa đang hiển thị
@@ -124,7 +126,7 @@ namespace THITN.Forms
             dtLoc.Columns.Add("MAKH"); dtLoc.Columns.Add("TEN");
             dtLoc.Rows.Add(TAT_CA, "(Tất cả)");
             foreach (DataRow k in dtKhoa.Select(null, "MACS, MAKH"))
-                dtLoc.Rows.Add(k["MAKH"], Chuoi(k["TENKH"]) + (laTruong ? " (" + Chuoi(k["MACS"]) + ")" : ""));
+                dtLoc.Rows.Add(k["MAKH"], Chuoi(k["TENKH"]));
             cmbLocKhoa.DisplayMember = "TEN";
             cmbLocKhoa.ValueMember = "MAKH";
             cmbLocKhoa.DataSource = dtLoc;
@@ -177,7 +179,7 @@ namespace THITN.Forms
             switch (Program.mGroup)
             {
                 case "TRUONG":
-                    lblTieuDe.Text = "DANH SÁCH LỚP (CHỈ XEM)";
+                    lblTieuDe.Text = "DANH SÁCH LỚP" + (tenCoSo.Length > 0 ? " - " + tenCoSo.Trim().ToUpper() : "") + " (CHỈ XEM)";
                     break;
                 case "COSO":
                     lblTieuDe.Text = tenCoSo.Length > 0 ? "QUẢN LÝ LỚP - " + tenCoSo.Trim().ToUpper() : "QUẢN LÝ LỚP";
@@ -541,6 +543,15 @@ namespace THITN.Forms
         }
 
         // ===================== LÀM MỚI =====================
+        // FormMain gọi khi TRUONG đổi cơ sở trên thanh "Cơ sở": đọc lại từ server mới
+        public void NapLai()
+        {
+            nganXep.Clear();
+            txtTim.Clear();
+            cmbLocKhoa.DataSource = null;
+            NapDuLieu(null);
+        }
+
         private void btnLamMoi_Click(object sender, EventArgs e)
         {
             NapDuLieu(DongDangChon != null ? Chuoi(DongDangChon["MALOP"]) : null);

@@ -65,12 +65,10 @@ GO
 -- 1.5. TRUONG được quản lý KHOA (thêm / sửa / xóa khoa trong FormKhoa)
 GRANT INSERT, UPDATE, DELETE ON dbo.KHOA TO [TRUONG];
 GO
--- 1.6. TRUONG chỉ xem Lớp, Môn học (không thêm / sửa / xóa) - thu hồi nếu đã từng cấp
+-- 1.6. TRUONG chỉ xem Lớp, Môn học, Sinh viên (không thêm / sửa / xóa) - thu hồi nếu đã từng cấp
 REVOKE INSERT, UPDATE, DELETE ON dbo.LOP FROM [TRUONG];
 REVOKE INSERT, UPDATE, DELETE ON dbo.MONHOC FROM [TRUONG];
-GO
--- 1.7. TRUONG được quản lý SINHVIEN (thêm / sửa / xóa sinh viên của mọi cơ sở trong FormSinhVien)
-GRANT INSERT, UPDATE, DELETE ON dbo.SINHVIEN TO [TRUONG];
+REVOKE INSERT, UPDATE, DELETE ON dbo.SINHVIEN FROM [TRUONG];
 GO
 
 -- 2. Tạo Database Role với tên là 'COSO'

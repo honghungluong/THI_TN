@@ -57,11 +57,11 @@ Gỡ bỏ thì chạy các file trong `SQL/Revert` theo thứ tự số bước 
 ### Quyền theo nhóm trên các danh mục
 | Nhóm | Khoa | Lớp | Môn học | Sinh viên |
 |---|---|---|---|---|
-| TRUONG | Thêm / sửa / xóa (mọi cơ sở) | Chỉ xem (mọi cơ sở) | Chỉ xem | Thêm / sửa / xóa (mọi cơ sở) |
+| TRUONG | Thêm / sửa / xóa (tất cả cơ sở, không cần chọn) | Chỉ xem (chọn cơ sở trên thanh Cơ sở) | Chỉ xem (chọn cơ sở) | Chỉ xem (chọn cơ sở) |
 | COSO | Thêm / sửa / xóa (cơ sở mình) | Thêm / sửa / xóa (cơ sở mình) | Thêm / sửa / xóa | Thêm / sửa / xóa (cơ sở mình) |
 | GIANGVIEN | Không thấy menu Danh mục | Không thấy | Không thấy | Không thấy |
 
-- Quyền DB của TRUONG: `GRANT` trên KHOA, SINHVIEN; `REVOKE` trên LOP, MONHOC (mục 1.5 - 1.7 trong `8_PhanQuyen_Server-1/-2.sql`). COSO là db_owner.
+- Quyền DB của TRUONG: `GRANT` trên KHOA; `REVOKE` trên LOP, MONHOC, SINHVIEN (mục 1.5 - 1.6 trong `8_PhanQuyen_Server-1/-2.sql`). COSO là db_owner.
 
 - [ ] Tạo các role `TRUONG, COSO_1, COSO_2, GIAOVIEN, SINHVIEN` trên mỗi site và cấp quyền theo đề.
 - [ ] SP `sp_dangnhap`: trả về username, tên nhóm và họ tên từ login.

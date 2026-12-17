@@ -11,7 +11,8 @@ namespace THITN.Forms
     // MÔN HỌC: danh sách môn học + tìm theo tên môn (giống FormKhoa / FormLop).
     // MONHOC được nhân bản đầy đủ (không lọc) xuống mọi cơ sở, nên đọc / ghi trên server đang đăng nhập;
     // thay đổi sẽ được merge qua SERVER0 sang cơ sở còn lại.
-    //   COSO : Thêm / Sửa / Xóa / Phục hồi.   TRUONG, GIANGVIEN : chỉ xem.
+    //   COSO : Thêm / Sửa / Xóa / Phục hồi.   TRUONG, GIANGVIEN : chỉ xem
+    //   (TRUONG xem theo cơ sở chọn trên thanh "Cơ sở" của FormMain; đổi cơ sở -> FormMain gọi NapLai()).
     // Nhập qua khung "Thông tin môn học"; mỗi thao tác ghi NGAY vào CSDL:
     //   Thêm      : xóa trắng khung để nhập môn mới -> bấm "Thêm mới" để lưu
     //   Chọn dòng : nút đổi thành "Cập nhật" -> sửa tên môn và lưu
@@ -45,7 +46,13 @@ namespace THITN.Forms
             coQuyenSua = Program.mGroup == "COSO"; // TRUONG, GIANGVIEN chỉ xem môn học
             dgvMonHoc.ReadOnly = true; // nhập liệu qua khung Thông tin môn học
             btnThem.Enabled = coQuyenSua;
-            lblTieuDe.Text = coQuyenSua ? "QUẢN LÝ MÔN HỌC" : "MÔN HỌC (CHỈ XEM)";
+            if (Program.mGroup == "TRUONG")
+            {
+                // TRUONG chỉ xem: ẩn hẳn các nút sửa (code phía sau chỉ đổi Enabled/Text, không bật Visible lại)
+                btnThem.Visible = btnPhucHoi.Visible = sep1.Visible = false;
+                btnLuu.Visible = false;
+                pnlNutLuoi.Visible = false; // nút Xóa môn; phím Delete cũng không chạy vì btnXoa luôn bị tắt
+            }
 
             bdsMonHoc.CurrentChanged += (s, a) => HienThiChiTiet();
             NapDuLieu(null);
@@ -57,6 +64,13 @@ namespace THITN.Forms
             try
             {
                 if (Program.conn.State == ConnectionState.Closed) Program.conn.Open();
+                // Tên cơ sở của server đang kết nối (bảng COSO ở mỗi site chỉ có cơ sở của nó)
+                string tenCoSo = "";
+                using (SqlCommand cmd = new SqlCommand("SELECT TOP 1 TENCS FROM dbo.COSO", Program.conn))
+                    tenCoSo = Chuoi(cmd.ExecuteScalar());
+                string cs = tenCoSo.Length > 0 ? " - " + tenCoSo.ToUpper() : "";
+                lblTieuDe.Text = coQuyenSua ? "QUẢN LÝ MÔN HỌC" + cs : "MÔN HỌC" + cs + " (CHỈ XEM)";
+
                 dtMonHoc = new DataTable("MONHOC");
                 using (SqlDataAdapter da = new SqlDataAdapter(
                     "SELECT RTRIM(MAMH) AS MAMH, RTRIM(TENMH) AS TENMH FROM dbo.MONHOC ORDER BY MAMH", Program.conn))
@@ -357,6 +371,14 @@ namespace THITN.Forms
         }
 
         // ===================== LÀM MỚI =====================
+        // FormMain gọi khi TRUONG đổi cơ sở trên thanh "Cơ sở": đọc lại từ server mới
+        public void NapLai()
+        {
+            nganXep.Clear();
+            txtTim.Clear();
+            NapDuLieu(null);
+        }
+
         private void btnLamMoi_Click(object sender, EventArgs e)
         {
             NapDuLieu(DongDangChon != null ? Chuoi(DongDangChon["MAMH"]) : null);
