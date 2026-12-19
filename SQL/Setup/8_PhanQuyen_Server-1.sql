@@ -65,10 +65,11 @@ GO
 -- 1.5. TRUONG được quản lý KHOA (thêm / sửa / xóa khoa trong FormKhoa)
 GRANT INSERT, UPDATE, DELETE ON dbo.KHOA TO [TRUONG];
 GO
--- 1.6. TRUONG chỉ xem Lớp, Môn học, Sinh viên (không thêm / sửa / xóa) - thu hồi nếu đã từng cấp
+-- 1.6. TRUONG chỉ xem Lớp, Môn học, Sinh viên, Giảng viên (không thêm / sửa / xóa) - thu hồi nếu đã từng cấp
 REVOKE INSERT, UPDATE, DELETE ON dbo.LOP FROM [TRUONG];
 REVOKE INSERT, UPDATE, DELETE ON dbo.MONHOC FROM [TRUONG];
 REVOKE INSERT, UPDATE, DELETE ON dbo.SINHVIEN FROM [TRUONG];
+REVOKE INSERT, UPDATE, DELETE ON dbo.GIAOVIEN FROM [TRUONG];
 GO
 
 -- 2. Tạo Database Role với tên là 'COSO'
@@ -82,6 +83,12 @@ ELSE
 GO
 -- 2.1. Cấp quyền Owner cho role COSO
 ALTER ROLE [db_owner] ADD MEMBER [COSO];
+GO
+-- 2.2. COSO quản lý Giảng viên của cơ sở mình (thêm / sửa / xóa trong FormGiangVien).
+--      db_owner đã bao gồm quyền này, GRANT thêm cho rõ ràng trong báo cáo.
+--      GIAOVIEN được nhân bản đủ về mọi site, ghi ở đây sẽ merge về SERVER0 và cơ sở kia;
+--      app chỉ cho COSO thao tác với giảng viên thuộc khoa của cơ sở mình.
+GRANT SELECT, INSERT, UPDATE, DELETE ON dbo.GIAOVIEN TO [COSO];
 GO
 
 -- 3. Tạo Database Role với tên là 'GIANGVIEN'

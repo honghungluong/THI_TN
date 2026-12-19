@@ -72,10 +72,10 @@ namespace THITN.Forms
             string serverMoi = cmbCoSo.ComboBox.SelectedValue as string;
             if (string.IsNullOrEmpty(serverMoi) || serverMoi == Program.servername) return;
 
-            // Đóng các form con đang dùng dữ liệu của cơ sở cũ; FormLop / FormMonHoc / FormSinhVien (TRUONG xem theo cơ sở)
+            // Đóng các form con đang dùng dữ liệu của cơ sở cũ; FormLop / FormMonHoc / FormSinhVien / FormGiangVien (TRUONG xem theo cơ sở)
             // giữ lại và nạp lại; FormKhoa không phụ thuộc cơ sở đang chọn nên cũng giữ lại
             foreach (Form f in MdiChildren)
-                if (!(f is FormLop || f is FormKhoa || f is FormSinhVien || f is FormMonHoc)) f.Close();
+                if (!(f is FormLop || f is FormKhoa || f is FormSinhVien || f is FormMonHoc || f is FormGiangVien)) f.Close();
 
             // Kết nối lại bằng chính login/password của giảng viên (TRUONG có login trên cả 2 cơ sở)
             string serverCu = Program.servername;
@@ -95,6 +95,7 @@ namespace THITN.Forms
                 if (f is FormLop fLop) fLop.NapLai();
                 else if (f is FormMonHoc fMon) fMon.NapLai();
                 else if (f is FormSinhVien fSV) fSV.NapLai();
+                else if (f is FormGiangVien fGV) fGV.NapLai();
         }
 
         // Thanh chọn cơ sở (chỉ TRUONG): ẩn khi form con đang mở là FormKhoa (FormKhoa tự đọc mọi cơ sở),

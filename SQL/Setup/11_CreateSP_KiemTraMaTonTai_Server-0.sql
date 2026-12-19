@@ -14,12 +14,15 @@
 --                  | 'MAMH_DUNG' (số dòng BODE + GIAOVIEN_DANGKY + BANGDIEM của mọi
 --                  cơ sở đang dùng môn @ma -> > 0 thì không được xóa môn)
 --                  | 'MASV_DUNG' (số dòng BANGDIEM của sinh viên @ma -> > 0 thì không xóa SV)
+--                  | 'MAGV' (mã giảng viên, kể cả TR / nhân viên cơ sở)
+--                  | 'MAGV_DUNG' (số dòng BODE + GIAOVIEN_DANGKY của giảng viên @ma ở mọi
+--                  cơ sở -> > 0 thì không xóa giảng viên)
 --   @ma          : giá trị cần kiểm tra
 --   @boquamalop  : (chỉ dùng với 'TENLOP') bỏ qua lớp có mã này - dùng khi
 --                  sửa tên của chính lớp đó
 --   @boquamakh   : (chỉ dùng với 'TENKH') bỏ qua khoa có mã này
 --   @boquamamh   : (chỉ dùng với 'TENMH') bỏ qua môn có mã này
--- Dùng cho: FormKhoa, FormLop, FormSinhVien, FormMonHoc
+-- Dùng cho: FormKhoa, FormLop, FormSinhVien, FormMonHoc, FormGiangVien
 -- Kết quả: 1 cột, 1 dòng = số bản ghi trùng (0 = chưa tồn tại)
 -- =============================================================================
 USE [TN_CSDLPT];
@@ -63,8 +66,13 @@ BEGIN
              + (SELECT COUNT(*) FROM dbo.BANGDIEM WHERE MAMH = @ma);
     ELSE IF @loai = 'MASV_DUNG'
         SELECT COUNT(*) FROM dbo.BANGDIEM WHERE MASV = @ma;
+    ELSE IF @loai = 'MAGV'
+        SELECT COUNT(*) FROM dbo.GIAOVIEN WHERE MAGV = @ma;
+    ELSE IF @loai = 'MAGV_DUNG'
+        SELECT (SELECT COUNT(*) FROM dbo.BODE WHERE MAGV = @ma)
+             + (SELECT COUNT(*) FROM dbo.GIAOVIEN_DANGKY WHERE MAGV = @ma);
     ELSE
-        RAISERROR(N'@loai không hợp lệ (MAKH | TENKH | MALOP | TENLOP | MASV | MAMH | TENMH | MAMH_DUNG | MASV_DUNG).', 16, 1);
+        RAISERROR(N'@loai không hợp lệ (MAKH | TENKH | MALOP | TENLOP | MASV | MAMH | TENMH | MAMH_DUNG | MASV_DUNG | MAGV | MAGV_DUNG).', 16, 1);
 END
 GO
 

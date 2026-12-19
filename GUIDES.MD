@@ -37,7 +37,7 @@ Tên file có dạng `<bước>_<HànhĐộng>_Server-<n[-n...]>.sql`; phần `S
 | 8 | `8_PhanQuyen_Server-0.sql`, `8_PhanQuyen_Server-1.sql`, `8_PhanQuyen_Server-2.sql`, `8_PhanQuyen_Server-3.sql` | mỗi file chạy trên đúng server ghi trong tên |
 | 9 | `9_CreateSP_DangNhap_Server-1-2.sql` | Server 1, 2 |
 | 10 | `10_CreateLogin_GiangVien_Server-1-2.sql` (dùng tài khoản `sa`) | Server 1, 2 |
-| 11 | `11_CreateSP_KiemTraMaTonTai_Server-0.sql` (kiểm tra trùng mã khoa / lớp / SV / môn học giữa các cơ sở, môn học đã được dùng chưa; dùng cho form Khoa, Lớp, Nhập sinh viên, Môn học) | Server 0 |
+| 11 | `11_CreateSP_KiemTraMaTonTai_Server-0.sql` (kiểm tra trùng mã khoa / lớp / SV / môn học / giảng viên giữa các cơ sở, môn học / giảng viên đã được dùng chưa; dùng cho form Khoa, Lớp, Nhập sinh viên, Môn học, Giảng viên) | Server 0 |
 
 Gỡ bỏ thì chạy các file trong `SQL/Revert` theo thứ tự số bước từ `0_` đến `4_`.
 
@@ -55,13 +55,14 @@ Gỡ bỏ thì chạy các file trong `SQL/Revert` theo thứ tự số bước 
 - Login được tạo bởi `10_CreateLogin_GiangVien_Server-1-2.sql`, mật khẩu mặc định `123`. Chạy lại script này sẽ sửa role theo đúng quy ước.
 
 ### Quyền theo nhóm trên các danh mục
-| Nhóm | Khoa | Lớp | Môn học | Sinh viên |
-|---|---|---|---|---|
-| TRUONG | Thêm / sửa / xóa (tất cả cơ sở, không cần chọn) | Chỉ xem (chọn cơ sở trên thanh Cơ sở) | Chỉ xem (chọn cơ sở) | Chỉ xem (chọn cơ sở) |
-| COSO | Thêm / sửa / xóa (cơ sở mình) | Thêm / sửa / xóa (cơ sở mình) | Thêm / sửa / xóa | Thêm / sửa / xóa (cơ sở mình) |
-| GIANGVIEN | Không thấy menu Danh mục | Không thấy | Không thấy | Không thấy |
+| Nhóm | Khoa | Lớp | Môn học | Sinh viên | Giảng viên |
+|---|---|---|---|---|---|
+| TRUONG | Thêm / sửa / xóa (tất cả cơ sở, không cần chọn) | Chỉ xem (chọn cơ sở trên thanh Cơ sở) | Chỉ xem (chọn cơ sở) | Chỉ xem (chọn cơ sở) | Chỉ xem (chọn cơ sở) |
+| COSO | Thêm / sửa / xóa (cơ sở mình) | Thêm / sửa / xóa (cơ sở mình) | Thêm / sửa / xóa | Thêm / sửa / xóa (cơ sở mình) | Thêm / sửa / xóa (khoa thuộc cơ sở mình) |
+| GIANGVIEN | Không thấy menu Danh mục | Không thấy | Không thấy | Không thấy | Không thấy |
 
-- Quyền DB của TRUONG: `GRANT` trên KHOA; `REVOKE` trên LOP, MONHOC, SINHVIEN (mục 1.5 - 1.6 trong `8_PhanQuyen_Server-1/-2.sql`). COSO là db_owner.
+- Quyền DB của TRUONG: `GRANT` trên KHOA; `REVOKE` trên LOP, MONHOC, SINHVIEN, GIAOVIEN (mục 1.5 - 1.6 trong `8_PhanQuyen_Server-1/-2.sql`). COSO là db_owner, có thêm `GRANT SELECT, INSERT, UPDATE, DELETE ON GIAOVIEN` (mục 2.2) cho rõ ràng.
+- Giảng viên: bảng `GIAOVIEN` nhân bản đủ về mọi site, nên FormGiangVien chỉ hiện giảng viên có MAKH thuộc khoa của cơ sở đang kết nối (TR001, CSnxx có MAKH = NULL không hiện). Kiểm tra trùng MAGV và "giảng viên đã soạn đề / đăng ký thi" qua `sp_KiemTraMaTonTai` (`MAGV`, `MAGV_DUNG`) trên Server 0. Không xóa được giảng viên còn tài khoản đăng nhập.
 
 - [ ] Tạo các role `TRUONG, COSO_1, COSO_2, GIAOVIEN, SINHVIEN` trên mỗi site và cấp quyền theo đề.
 - [ ] SP `sp_dangnhap`: trả về username, tên nhóm và họ tên từ login.
